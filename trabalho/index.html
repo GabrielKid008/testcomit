@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tam Junto</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://pyscript.net/releases/2026.6.2/core.css">
+
+    <script type="module"
+            src="https://pyscript.net/releases/2026.6.2/core.js">
+    </script>
+</head>
+
+<body>
+
+<center>
+            <h3>TAMO JUNTO</h3>
+            <hr>
+    <div class="card-oferta">
+        <img id="sapato" src="tenis.jpg" alt="Produto 1">
+        <div>
+            <h3 class="titulo-produto">Tênis preto</h3>
+            <div class="legenda">Disponível</div>
+        </div>
+    </div>
+
+    <div class="card-oferta">
+        <img src="camiseta azul.webp" alt="Produto 2">
+        <div>
+            <h3 class="titulo-produto">Camiseta azul</h3>
+            <div class="legenda">Disponível</div>
+        </div>
+    </div>
+
+
+    <div class="campo">
+        <label for="categoria">Categoria</label>
+
+        <select id="categoria">
+            <option value="roupas">Roupas / Calçados</option>
+            <option value="outros">Outros</option>
+        </select>
+    </div>
+
+
+    <div class="campo">
+        <label for="descricao">
+            Descrição / Estado de conservação
+        </label>
+
+        <textarea
+            id="descricao"
+            rows="3"
+            placeholder="Digite aqui">
+        </textarea>
+    </div>
+
+
+    <button type="button" id="btn-enviar" class="btn-enviar">
+        Salvar Doação
+    </button>
+
+
+    <p id="mensagem"></p>
+
+    <div id="lista-doacoes"></div>
+
+</center>
+
+
+<script type="py">
+from pyscript import when, document
+
+@when("click", "#btn-enviar")
+def salvar_doacao(event):
+
+    categoria = document.querySelector("#categoria").value
+    descricao = document.querySelector("#descricao").value
+    mensagem = document.querySelector("#mensagem")
+    lista = document.querySelector("#lista-doacoes")
+
+    # Verifica se a descrição foi preenchida
+    if descricao.strip() == "":
+        mensagem.innerText = "Digite a descrição da doação."
+        mensagem.style.color = "red"
+        return
+
+    # Cria o cadastro
+    doacao = {
+        "categoria": categoria,
+        "descricao": descricao
+    }
+
+    # Mostra no console
+    print(doacao)
+
+    # Cria o elemento que vai aparecer na página
+    nova_doacao = document.createElement("div")
+
+    nova_doacao.innerHTML = f"""
+        <div class="card-doacao">
+            <h3>Doação cadastrada</h3>
+            <p><strong>Categoria:</strong> {categoria}</p>
+            <p><strong>Descrição:</strong> {descricao}</p>
+        </div>
+    """
+
+    # Adiciona na lista
+    lista.appendChild(nova_doacao)
+
+    # Mensagem de sucesso
+    mensagem.innerText = "Doação cadastrada com sucesso!"
+    mensagem.style.color = "green"
+
+    # Limpa a descrição
+    document.querySelector("#descricao").value = ""
+</script>
+
+</body>
+</html>
